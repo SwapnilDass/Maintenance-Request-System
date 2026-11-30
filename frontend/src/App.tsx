@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { NotificationBell } from "./components/NotificationBell";
 import { homeFor } from "./auth/roles";
+import { initials } from "./lib/requests";
 import { AdminCategoriesPage } from "./pages/AdminCategoriesPage";
 import { AdminUsersPage } from "./pages/AdminUsersPage";
 import { AllRequestsPage } from "./pages/AllRequestsPage";
@@ -27,37 +28,52 @@ const ADMIN_TABS = [
   { to: "/admin/requests", label: "Requests" },
 ];
 
-// header card with the welcome message + log out, shown on every logged in page.
+// top bar with the app name, who's logged in, the bell and log out - shown on every logged in page.
 // tabs (optional) shows a row of links under it
 function Layout({ children, tabs }: { children: ReactNode; tabs?: { to: string; label: string }[] }) {
   const { user, logout } = useAuth();
 
+  // role-customer, role-technician, ... sets the color used across the page (avatar, box headers, tabs - see App.css)
   return (
-    <div className="page-center">
-      <div className="card">
-        <div className="header-top">
-          <h1>Maintenance Requests</h1>
-          {/* every role gets notifications about their requests (story #8) */}
-          <NotificationBell />
+    <div className={`app-shell role-${(user?.role ?? "").toLowerCase()}`}>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <span className="brand">
+            {/* small wrench mark */}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+            Maintenance Requests
+          </span>
+          <div className="topbar-right">
+            <span className="topbar-user">
+              <span className="avatar" aria-hidden="true">
+                {initials(user?.name ?? "")}
+              </span>
+              <span className="topbar-name">{user?.name}</span>
+              <span className="role-tag">{user?.role}</span>
+            </span>
+            {/* every role gets notifications about their requests (story #8) */}
+            <NotificationBell />
+            <button type="button" className="btn-secondary" onClick={logout}>
+              Log out
+            </button>
+          </div>
         </div>
-        <p className="welcome-text">
-          Welcome, {user?.name} ({user?.role})
-        </p>
-        <button className="btn-primary" onClick={logout}>
-          Log out
-        </button>
-      </div>
-      {tabs && (
-        <nav className="tabs" aria-label="Sections">
-          {tabs.map((t) => (
-            // end = only highlight /manager on /manager itself, not on /manager/dashboard
-            <NavLink key={t.to} to={t.to} end className={({ isActive }) => (isActive ? "tab tab-active" : "tab")}>
-              {t.label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
-      {children}
+      </header>
+      <main className="page-main">
+        {tabs && (
+          <nav className="tabs" aria-label="Sections">
+            {tabs.map((t) => (
+              // end = only highlight /manager on /manager itself, not on /manager/dashboard
+              <NavLink key={t.to} to={t.to} end className={({ isActive }) => (isActive ? "tab tab-active" : "tab")}>
+                {t.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiClient } from "../api/client";
-import { formatDate, priorityClass, statusClass, type MaintenanceRequest } from "../lib/requests";
+import { formatDate, priorityClass, statusClass, statusKey, type MaintenanceRequest } from "../lib/requests";
 
 export function AssignedRequestsPage() {
   const [requests, setRequests] = useState<MaintenanceRequest[]>([]);
@@ -56,7 +56,7 @@ export function AssignedRequestsPage() {
       {requests.length > 0 && (
         <ul className="request-list">
           {requests.map((r) => (
-            <li key={r.id} className="request-item">
+            <li key={r.id} className={`request-item row-${statusKey(r.status)}`}>
               <div className="request-top">
                 <span className="request-title">{r.title}</span>
                 <span className="badge-row">

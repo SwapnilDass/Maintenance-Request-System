@@ -56,17 +56,32 @@ export const NEXT_STATUS: Record<string, string> = {
   "In Progress": "Resolved",
 };
 
-// status is a plain string in the db, so match loosely and fall back to a neutral color for anything unknown
-export function statusClass(status: string) {
+// which color group a status belongs to: submitted (green), progress (amber), done (purple).
+// status is a plain string in the db, so match loosely and fall back to "other" (grey) for anything unknown
+export function statusKey(status: string) {
   const s = status.toLowerCase();
-  if (s === "submitted") return "status-badge status-submitted";
-  if (s.includes("progress") || s === "assigned") return "status-badge status-progress";
-  if (s === "resolved" || s === "completed" || s === "closed") return "status-badge status-done";
-  return "status-badge";
+  if (s === "submitted") return "submitted";
+  if (s.includes("progress") || s === "assigned") return "progress";
+  if (s === "resolved" || s === "completed" || s === "closed") return "done";
+  return "other";
+}
+
+export function statusClass(status: string) {
+  return `status-badge status-${statusKey(status)}`;
 }
 
 export function priorityClass(priority: string) {
   return `priority-badge priority-${priority.toLowerCase()}`;
+}
+
+// "Casey Customer" -> "CC" for the little avatar circles
+export function initials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
 }
 
 export function formatDate(iso: string) {
