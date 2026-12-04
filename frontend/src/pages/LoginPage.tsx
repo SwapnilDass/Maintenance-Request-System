@@ -30,9 +30,10 @@ export function LoginPage() {
 
   return (
     <div className="page-center">
-      <h1 className="app-title">Maintenance Request System</h1>
-      <div className="card">
-        <h2>Log in</h2>
+      <div className="login-heading">
+        <h1 className="app-title">Sign in to Maintenance Requests</h1>
+      </div>
+      <div className="card login-card">
         <form onSubmit={handleSubmit}>
           <label className="field">
             Email
@@ -54,10 +55,12 @@ export function LoginPage() {
           </label>
           {error && <p className="error-text">{error}</p>}
           <button type="submit" className="btn-primary" disabled={submitting}>
-            {submitting ? "Logging in..." : "Log in"}
+            {submitting ? "Signing in..." : "Sign in"}
           </button>
         </form>
       </div>
+      {/* accounts are created by an admin (story #9), there's no self sign-up */}
+      <p className="login-callout">New here? Ask an admin to create your account.</p>
     </div>
   );
 }

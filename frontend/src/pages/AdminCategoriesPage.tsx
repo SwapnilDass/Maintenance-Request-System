@@ -76,7 +76,7 @@ export function AdminCategoriesPage() {
   return (
     <div className="card card-wide">
       <h2>Categories</h2>
-      <p className="empty-text">
+      <p className="card-description">
         These are the choices on the submit form. Categories that requests already use can be renamed but not
         deleted.
       </p>
@@ -119,7 +119,9 @@ export function AdminCategoriesPage() {
                     c.name
                   )}
                 </td>
-                <td>{c.requestCount}</td>
+                <td>
+                  <span className="counter">{c.requestCount}</span>
+                </td>
                 <td className="action-cell">
                   {editingId !== c.id && (
                     <>

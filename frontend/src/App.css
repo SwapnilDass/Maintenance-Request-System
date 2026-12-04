@@ -1,42 +1,296 @@
+/* layout and components modelled on GitHub's UI: bordered boxes with a grey header strip,
+   lists as rows, label-style badges, underline tabs, green primary buttons */
+
+/* ---- login page ---- */
+
 .page-center {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 28px;
-  padding: 16px;
+  gap: 16px;
+  padding: 72px 16px 32px;
+}
+
+.login-heading {
+  text-align: center;
 }
 
 .app-title {
-  font-size: 30px;
-  font-weight: 600;
-  color: #111827;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: var(--text-strong);
   margin: 0;
   text-align: center;
 }
 
-.card {
+.card.login-card {
+  max-width: 340px;
+  background: var(--surface);
+  padding: 16px;
+}
+
+.login-card .field {
+  font-weight: 400;
+}
+
+.login-card form {
+  gap: 16px;
+}
+
+.login-callout {
   width: 100%;
-  max-width: 520px;
+  max-width: 340px;
+  margin: 0;
+  padding: 16px;
+  font-size: 14px;
+  text-align: center;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 48px;
+  border-radius: 6px;
+}
+
+/* ---- logged in pages: top bar + one centered column ---- */
+
+.app-shell {
+  min-height: 100svh;
+}
+
+/* dark header, like GitHub's */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #25292e;
+  color: #fff;
+}
+
+.topbar-inner {
+  max-width: 992px;
+  margin: 0 auto;
+  min-height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+/* one color per role, set on the whole page (app-shell):
+   --role         solid - the avatar, the active tab line
+   --role-fg/tint/line   the role pill on the dark header
+   --role-light/border/dark   lighter and darker shades
+   --role-on      text on top of the solid role color (the header strip on every box) */
+.role-customer {
+  --role: #0969da;
+  --role-fg: #4493f8;
+  --role-tint: rgba(56, 139, 253, 0.15);
+  --role-line: rgba(56, 139, 253, 0.4);
+  --role-light: #ddf4ff;
+  --role-border: #a8d8ff;
+  --role-dark: #0550ae;
+  --role-on: #ffffff;
+}
+
+.role-technician {
+  --role: #bc4c00;
+  --role-fg: #f0883e;
+  --role-tint: rgba(219, 109, 40, 0.15);
+  --role-line: rgba(219, 109, 40, 0.4);
+  --role-light: #fff1e5;
+  --role-border: #ffc9a0;
+  --role-dark: #953800;
+  --role-on: #ffffff;
+}
+
+.role-manager {
+  --role: #8250df;
+  --role-fg: #ab7df8;
+  --role-tint: rgba(171, 125, 248, 0.15);
+  --role-line: rgba(171, 125, 248, 0.4);
+  --role-light: #fbefff;
+  --role-border: #dfc6ff;
+  --role-dark: #6639ba;
+  --role-on: #ffffff;
+}
+
+.role-admin {
+  --role: #1b7c83;
+  --role-fg: #39c5cf;
+  --role-tint: rgba(57, 197, 207, 0.15);
+  --role-line: rgba(57, 197, 207, 0.4);
+  --role-light: #ddf6f7;
+  --role-border: #9fdde1;
+  --role-dark: #136061;
+  --role-on: #ffffff;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--role, #59636e);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.topbar-name {
+  color: #fff;
+  font-weight: 600;
+}
+
+.role-tag {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--role-fg, #d1d9e0);
+  background: var(--role-tint, transparent);
+  border: 1px solid var(--role-line, rgba(255, 255, 255, 0.3));
+  border-radius: 2em;
+  padding: 0 7px;
+}
+
+/* the bell and log out button sit on the dark header */
+.topbar .bell-button {
+  color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.topbar .bell-button:hover,
+.topbar .bell-button[aria-expanded="true"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.topbar .bell-count {
+  border-color: #25292e;
+}
+
+.topbar .btn-secondary {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.topbar .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.page-main {
+  max-width: 992px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---- boxes ("cards") ---- */
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.page-main .card {
+  max-width: none;
+}
+
+.card-wide {
+  max-width: 760px;
 }
 
 .card h2 {
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 600;
-  margin: 0 0 24px;
-  color: #111827;
+  margin: 0 0 16px;
+  color: var(--text-strong);
+}
+
+/* the grey strip across the top of a box, like the header of GitHub's issue list */
+.page-main .card > .card-header,
+.page-main .card > h2:first-child {
+  margin: -16px -16px 16px;
+  padding: 0 16px;
+  min-height: 52px;
+  background: #334155; /* dark slate, matches the top bar */
+  border-bottom: 1px solid #334155;
+  border-radius: 6px 6px 0 0;
+}
+
+/* white title on the dark strip */
+.page-main .card > .card-header h2,
+.page-main .card > h2:first-child {
+  color: #ffffff;
+}
+
+.page-main .card > h2:first-child {
+  display: flex;
+  align-items: center;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  margin: 0;
+}
+
+.card-description {
+  margin: 0 0 16px;
+  color: var(--text-muted);
 }
 
 .card form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
+
+.welcome-text {
+  margin: 0 0 16px;
+}
+
+/* ---- form fields ---- */
 
 .field {
   display: flex;
@@ -44,114 +298,180 @@
   gap: 6px;
   text-align: left;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
 .field input,
 .field textarea {
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
   color: var(--text);
-  padding: 12px 14px;
+  padding: 5px 12px;
+  min-height: 32px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(208, 215, 222, 0.2);
+}
+
+.field textarea {
+  resize: vertical;
+  padding-top: 8px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #818b98;
 }
 
 .field input:focus,
 .field textarea:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: -1px;
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
 }
 
-.btn-primary {
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  color: #fff;
-  background: var(--accent);
-  border: none;
-  border-radius: 6px;
-  padding: 13px 14px;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
-
-.btn-primary:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.error-text {
-  color: var(--error);
-  font-size: 13px;
+.form-hint {
   margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: left;
 }
 
-.success-text {
-  color: #15803d;
-  font-size: 13px;
-  margin: 0;
-}
+/* ---- buttons ---- */
 
-/* ---- story #3: my requests list ---- */
-
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.card-header h2 {
-  margin: 0;
-}
-
+.btn-primary,
 .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
   font: inherit;
   font-size: 14px;
   font-weight: 500;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  line-height: 20px;
+  border: 1px solid var(--btn-border);
   border-radius: 6px;
-  padding: 7px 12px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.08s;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.1);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  color: #25292e;
+  background: var(--bg-subtle);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
 }
 
 .btn-secondary:hover {
-  background: var(--bg);
+  background: var(--bg-hover);
 }
 
+.btn-primary:disabled,
 .btn-secondary:disabled {
   opacity: 0.6;
-  cursor: default;
+  cursor: not-allowed;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.btn-danger {
+  color: var(--error);
+}
+
+.btn-danger:hover {
+  color: #fff;
+  background: var(--error);
+  border-color: rgba(31, 35, 40, 0.15);
+}
+
+/* ---- messages ("flash" boxes) ---- */
+
+.error-text,
+.success-text {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text);
+  border-radius: 6px;
+  text-align: left;
+}
+
+.error-text {
+  background: #ffebe9;
+  border: 1px solid rgba(255, 129, 130, 0.4);
+}
+
+.success-text {
+  background: #dafbe1;
+  border: 1px solid rgba(74, 194, 107, 0.4);
+}
+
+.card form .error-text,
+.card form .success-text {
+  margin: 0;
 }
 
 .empty-text {
   margin: 0;
+  padding: 32px 16px;
   color: var(--text-muted);
+  text-align: center;
 }
+
+/* ---- request lists: rows inside the box, like GitHub's issue list ---- */
 
 .request-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
+.page-main .card > .request-list {
+  margin: 0 -16px -16px;
+}
+
+.page-main .card > .card-header:has(+ .request-list) {
+  margin-bottom: 0;
+}
+
+/* the colored left edge matches the status (set by row-submitted / row-progress / row-done below) */
 .request-item {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px 16px;
+  padding: 12px 16px 12px 20px;
+  border-top: 1px solid var(--border);
   text-align: left;
+  box-shadow: inset 4px 0 0 var(--status-color);
+}
+
+.card-header + .request-list > .request-item:first-child {
+  border-top: none;
+}
+
+.request-item:hover {
+  background: rgba(31, 35, 40, 0.03);
+}
+
+.request-item:last-child {
+  border-radius: 0 0 6px 6px;
 }
 
 .request-top {
@@ -162,130 +482,222 @@
 }
 
 .request-title {
+  font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-strong);
   overflow-wrap: anywhere;
+}
+
+/* status icon before each title, like GitHub's open / closed issue icons:
+   a ring with a dot while it's open, a filled circle once it's resolved */
+.request-item {
+  --status-color: #59636e;
+}
+
+.row-submitted {
+  --status-color: #1a7f37;
+}
+
+.row-progress {
+  --status-color: #9a6700;
+}
+
+.row-done {
+  --status-color: #8250df;
+}
+
+.request-item .request-title::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border: 2px solid var(--status-color);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--status-color) 0 2px, transparent 2.5px);
+}
+
+.row-done .request-title::before {
+  background: var(--status-color);
 }
 
 .request-meta,
 .request-date {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
 .request-description {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-size: 14px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.status-badge {
-  flex-shrink: 0;
+.request-link {
+  display: inline-block;
+  margin-top: 6px;
   font-size: 12px;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #e5e7eb;
-  color: #374151;
-  white-space: nowrap;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
 }
 
-.status-submitted {
-  background: #dbeafe;
-  color: #1e40af;
+.request-link:hover {
+  text-decoration: underline;
 }
 
-.status-progress {
-  background: #fef3c7;
-  color: #92400e;
+.score-line {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
-.status-done {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.welcome-text {
-  margin: 0 0 16px;
-  color: var(--text);
-}
-
-
-/* ---- sprint 2: manager, technician and request detail pages ---- */
-
-.card-wide {
-  max-width: 760px;
-}
+/* ---- badges ---- */
 
 .badge-row {
   display: flex;
+  align-items: center;
   gap: 6px;
   flex-shrink: 0;
 }
 
-.priority-badge {
-  font-size: 12px;
-  font-weight: 600;
+/* status = solid pill, like GitHub's Open / Closed state */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
   padding: 2px 10px;
-  border-radius: 999px;
-  background: #f3f4f6;
-  color: #374151;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #fff;
+  background: #59636e;
+  border-radius: 2em;
   white-space: nowrap;
 }
 
+.status-submitted {
+  background: #1f883d;
+}
+
+.status-progress {
+  background: #9a6700;
+}
+
+.status-done {
+  background: #8250df;
+}
+
+/* admin users page: an account that can log in */
+.status-active {
+  background: #1f883d;
+}
+
+/* priority = label, like GitHub's issue labels */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #424a53;
+  background: #e6eaef;
+  border: 1px solid #c8d1da;
+  border-radius: 2em;
+  white-space: nowrap;
+}
+
+.priority-medium {
+  color: #7d4e00;
+  background: #fae17d;
+  border-color: #d4a72c;
+}
+
 .priority-high {
-  background: #ffedd5;
-  color: #9a3412;
+  color: #953800;
+  background: #ffd8b5;
+  border-color: #fb8f44;
 }
 
 .priority-urgent {
-  background: #fee2e2;
-  color: #991b1b;
+  color: #82071e;
+  background: #ffcecb;
+  border-color: #ff8182;
 }
 
-.request-link {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-}
+/* ---- manager list: assign + priority controls ---- */
 
 .assign-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .assign-row .select {
   width: 220px;
 }
 
-.assign-row .select-button {
-  font-size: 14px;
-  padding: 7px 10px;
-}
-
 .assign-row .request-link {
   margin-top: 0;
+  margin-left: 4px;
 }
 
-.detail-top {
-  margin-top: 16px;
+.priority-row {
+  margin-top: 8px;
+}
+
+.row-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.priority-row .select {
+  width: 140px;
+}
+
+/* ---- request detail ---- */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
 }
 
 .detail-top h2 {
   margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.detail-top .badge-row {
+  margin-top: 6px;
+}
+
+.detail-description {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 .detail-list {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 4px 16px;
+  gap: 8px 24px;
   margin: 16px 0 0;
   font-size: 14px;
   text-align: left;
@@ -300,51 +712,91 @@
 }
 
 .detail-action {
-  margin-top: 20px;
+  margin: 16px 0 0;
   width: 100%;
 }
 
-.notes-heading {
-  margin: 28px 0 12px;
+.card .detail-action + .error-text {
+  margin-top: 16px;
+}
+
+/* a heading that splits a box into sections, with a full-width line above it */
+.notes-heading,
+.section-heading {
+  margin: 24px -16px 12px;
+  padding: 16px 16px 0;
+  border-top: 1px solid var(--border);
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-strong);
   text-align: left;
 }
 
+/* notes look like comments on a GitHub issue: a box with an "author · date" strip on top,
+   joined by a short timeline line */
 .note-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
 .note-item {
-  border-left: 3px solid var(--border);
-  padding: 4px 0 4px 12px;
+  position: relative;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column-reverse; /* the author/date line is after the text in the markup */
+  border: 1px solid var(--border);
+  border-radius: 6px;
   text-align: left;
+}
+
+.note-item + .note-item::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: -17px;
+  width: 2px;
+  height: 16px;
+  background: var(--border);
+}
+
+.note-item .request-date {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+}
+
+/* notes you wrote get a blue header, like your own comments on GitHub */
+.note-own {
+  border-color: rgba(84, 174, 255, 0.4);
+}
+
+.note-own .request-date {
+  background: #ddf4ff;
+  border-bottom-color: rgba(84, 174, 255, 0.4);
 }
 
 .note-body {
   margin: 0;
+  padding: 12px 16px;
   font-size: 14px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.note-item .request-date {
-  margin-top: 2px;
-}
-
 .card .note-form {
   margin-top: 16px;
-  gap: 10px;
+  gap: 8px;
 }
 
 .note-form .btn-secondary {
-  align-self: flex-start;
+  align-self: flex-end;
 }
 
 /* ---- custom dropdown (components/Select.tsx) ---- */
@@ -356,26 +808,34 @@
 
 .select-button {
   width: 100%;
+  min-height: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 5px 12px;
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
+  line-height: 20px;
   color: var(--text);
   text-align: left;
-  padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(208, 215, 222, 0.2);
   cursor: pointer;
+}
+
+.select-button:hover {
+  background: var(--bg-subtle);
 }
 
 .select-button:focus-visible,
 .select-button[aria-expanded="true"] {
-  outline: 2px solid var(--accent);
-  outline-offset: -1px;
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
 }
 
 .select-invalid {
@@ -383,17 +843,12 @@
 }
 
 .select-placeholder {
-  color: var(--text-muted);
+  color: #818b98;
 }
 
 .select-chevron {
   flex-shrink: 0;
   color: var(--text-muted);
-  transition: transform 0.15s;
-}
-
-.select-button[aria-expanded="true"] .select-chevron {
-  transform: rotate(180deg);
 }
 
 .select-list {
@@ -402,15 +857,15 @@
   top: calc(100% + 4px);
   left: 0;
   right: 0;
-  max-height: 240px;
+  max-height: 260px;
   overflow-y: auto;
   margin: 0;
-  padding: 4px;
+  padding: 8px;
   list-style: none;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border-muted), 0 6px 12px -3px rgba(37, 41, 46, 0.04),
+    0 6px 18px 0 rgba(37, 41, 46, 0.12);
 }
 
 .select-option {
@@ -418,8 +873,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
-  border-radius: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
   font-size: 14px;
   font-weight: 400;
   color: var(--text);
@@ -428,99 +883,98 @@
 }
 
 .select-option-active {
-  background: var(--bg);
+  background: var(--bg-hover);
 }
 
 .select-option[aria-selected="true"] {
   font-weight: 600;
-  color: var(--accent);
 }
 
-/* ---- sprint 3: tabs, dashboard, admin tables ---- */
+/* ---- tabs: GitHub's underline nav, on its own white bar so it stands out from the page ---- */
 
 .tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  width: 100%;
-  max-width: 760px;
-  padding: 4px;
+  margin-bottom: -8px;
+  padding: 0 8px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .tab {
-  flex: 1;
-  min-width: 100px;
-  padding: 9px 12px;
-  border-radius: 7px;
+  position: relative;
+  margin: 8px 0;
+  padding: 0 12px;
+  line-height: 32px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-muted);
-  text-align: center;
+  color: var(--text-strong);
   text-decoration: none;
+  border-radius: 6px;
 }
 
 .tab:hover {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg-hover);
 }
 
-.tab-active,
-.tab-active:hover {
-  background: var(--accent);
-  color: #fff;
-}
-
-.priority-row {
-  margin-top: 8px;
-}
-
-.row-label {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.priority-row .select {
-  width: 140px;
-}
-
-.section-heading {
-  margin: 28px 0 12px;
-  font-size: 16px;
+/* the page you're on: role-colored text and a thick underline in the role color */
+.tab-active {
   font-weight: 600;
-  color: #111827;
-  text-align: left;
+  color: var(--role-dark, var(--text-strong));
 }
+
+.tab-active::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -8px;
+  height: 3px;
+  background: var(--role, #fd8c73);
+  border-radius: 3px 3px 0 0;
+}
+
+/* ---- dashboard ---- */
 
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
 }
 
 .stat {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
+  flex-direction: column-reverse; /* label above the number */
+  gap: 2px;
+  padding: 12px 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   text-align: left;
 }
 
 .stat-value {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-strong);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
 }
+
+/* each stat tile gets its own color: total (blue), open (amber), completion (green), time to resolve (purple) */
+.stat:nth-child(1) { background: #ddf4ff; border-color: #a8d8ff; }
+.stat:nth-child(1) .stat-value { color: #0969da; }
+.stat:nth-child(2) { background: #fff8c5; border-color: #eac54f; }
+.stat:nth-child(2) .stat-value { color: #9a6700; }
+.stat:nth-child(3) { background: #dafbe1; border-color: #8ddb8c; }
+.stat:nth-child(3) .stat-value { color: #1a7f37; }
+.stat:nth-child(4) { background: #fbefff; border-color: #dfc6ff; }
+.stat:nth-child(4) .stat-value { color: #8250df; }
 
 .bar-list {
   list-style: none;
@@ -545,9 +999,9 @@
 
 .bar-track {
   display: block;
-  height: 10px;
-  background: var(--bg);
-  border-radius: 999px;
+  height: 8px;
+  background: #eff2f5;
+  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -556,14 +1010,24 @@
   height: 100%;
   min-width: 0;
   background: var(--accent);
-  border-radius: 999px;
 }
+
+/* each bar takes the color of its status / priority badge */
+.bar-row:has(.status-submitted) .bar-fill { background: #1f883d; }
+.bar-row:has(.status-progress) .bar-fill { background: #bf8700; }
+.bar-row:has(.status-done) .bar-fill { background: #8250df; }
+.bar-row:has(.priority-urgent) .bar-fill { background: #cf222e; }
+.bar-row:has(.priority-high) .bar-fill { background: #fb8f44; }
+.bar-row:has(.priority-medium) .bar-fill { background: #d4a72c; }
+.bar-row:has(.priority-low) .bar-fill { background: #8c959f; }
 
 .bar-value {
   text-align: right;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---- tables ---- */
 
 .data-table {
   width: 100%;
@@ -572,21 +1036,40 @@
   text-align: left;
 }
 
+/* tables run edge to edge inside a box, like rows in a list */
+.page-main .card > .data-table {
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+}
+
+/* a table straight under the box header sits flush against it */
+.page-main .card > h2:first-child:has(+ .data-table) {
+  margin-bottom: 0;
+}
+
+.page-main .card > h2:first-child + .data-table th {
+  border-top: none;
+}
+
 .data-table th {
-  padding: 8px 10px;
+  padding: 8px 16px;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  background: rgba(31, 35, 40, 0.04);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
 .data-table td {
-  padding: 10px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
   font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody tr:hover td {
+  background: rgba(31, 35, 40, 0.03);
 }
 
 .data-table tr:last-child td {
@@ -599,8 +1082,8 @@
 
 .cell-main {
   display: block;
-  font-weight: 500;
-  color: #111827;
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
 .cell-sub {
@@ -616,12 +1099,7 @@
 }
 
 .role-cell {
-  width: 170px;
-}
-
-.role-cell .select-button {
-  font-size: 13px;
-  padding: 6px 10px;
+  width: 180px;
 }
 
 .action-cell {
@@ -633,26 +1111,11 @@
   margin-left: 6px;
 }
 
-.btn-danger {
-  color: var(--error);
-}
-
 .card .inline-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 12px;
   align-items: end;
-}
-
-.inline-form .field input,
-.inline-form .select-button {
-  font-size: 14px;
-  padding: 9px 10px;
-}
-
-.inline-form .btn-primary {
-  padding: 10px 14px;
-  font-size: 14px;
 }
 
 .card .rename-form {
@@ -666,54 +1129,27 @@
 .rename-form input {
   flex: 1;
   min-width: 140px;
+  min-height: 32px;
   font: inherit;
   font-size: 14px;
-  padding: 7px 10px;
+  padding: 5px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
 
-.rename-form .btn-primary {
-  padding: 8px 16px;
-  font-size: 14px;
+.rename-form input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
 }
 
-/* tables scroll sideways on a phone instead of squashing */
-@media (max-width: 600px) {
-  .card {
-    padding: 24px 16px;
-  }
-
-  .data-table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
-/* ---- sprint 4: automatic priority + notification bell ---- */
-
-.form-hint {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-muted);
-  text-align: left;
-}
-
-.score-line {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
+/* ---- notification bell ---- */
 
 .header-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-}
-
-.header-top h1 {
-  margin: 0 0 8px;
 }
 
 .bell {
@@ -724,34 +1160,37 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  color: var(--accent);
-  background: var(--surface);
+  color: var(--text-muted);
+  background: transparent;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .bell-button:hover,
 .bell-button[aria-expanded="true"] {
-  background: var(--bg);
+  background: var(--bg-hover);
+  color: var(--text);
 }
 
 .bell-count {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 18px;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
   color: #fff;
-  background: var(--error);
+  background: var(--accent);
+  border: 2px solid var(--bg-subtle);
   border-radius: 999px;
+  box-sizing: content-box;
 }
 
 .bell-panel {
@@ -759,22 +1198,23 @@
   z-index: 30;
   top: calc(100% + 8px);
   right: 0;
-  width: min(340px, calc(100vw - 32px));
+  width: min(360px, calc(100vw - 32px));
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border-muted), 0 6px 12px -3px rgba(37, 41, 46, 0.04),
+    0 6px 18px 0 rgba(37, 41, 46, 0.12);
   text-align: left;
+  overflow: hidden;
 }
 
 .bell-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  padding: 12px 16px;
   font-size: 14px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-strong);
   border-bottom: 1px solid var(--border);
 }
 
@@ -786,22 +1226,30 @@
   background: none;
   border: none;
   cursor: pointer;
+}
+
+.bell-mark-all:hover {
   text-decoration: underline;
 }
 
 .bell-empty {
   margin: 0;
-  padding: 16px 14px;
-  font-size: 13px;
+  padding: 24px 16px;
+  font-size: 14px;
   color: var(--text-muted);
+  text-align: center;
 }
 
 .bell-list {
   list-style: none;
   margin: 0;
-  padding: 4px;
-  max-height: 320px;
+  padding: 0;
+  max-height: 360px;
   overflow-y: auto;
+}
+
+.bell-list li + li {
+  border-top: 1px solid var(--border);
 }
 
 .bell-item {
@@ -809,42 +1257,231 @@
   flex-direction: column;
   gap: 2px;
   width: 100%;
-  padding: 9px 10px 9px 20px;
+  padding: 10px 16px 10px 28px;
   font: inherit;
   text-align: left;
   color: var(--text-muted);
   background: none;
   border: none;
-  border-radius: 6px;
   cursor: pointer;
   position: relative;
 }
 
 .bell-item:hover {
-  background: var(--bg);
+  background: var(--bg-subtle);
 }
 
-/* unread = darker text and a dot */
+/* unread = dark text and a blue dot */
 .bell-item-unread {
-  color: #111827;
+  color: var(--text-strong);
 }
 
 .bell-item-unread::before {
   content: "";
   position: absolute;
-  left: 8px;
-  top: 15px;
-  width: 6px;
-  height: 6px;
+  left: 12px;
+  top: 17px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--accent);
 }
 
 .bell-message {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .bell-date {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 600px) {
+  .topbar-name,
+  .role-tag {
+    display: none;
+  }
+
+  .request-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ======================================================================
+   finishing touches - depth, panels, avatars and pills on each page
+   ====================================================================== */
+
+/* soft shadow so boxes lift off the slate background */
+.page-main .card,
+.tabs {
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.08), 0 6px 16px rgba(31, 35, 40, 0.06);
+  border-color: #c5cfdb;
+}
+
+/* empty states: a dashed placeholder instead of plain text */
+.page-main .card > .empty-text {
+  margin: 4px 0 0;
+  border: 1px dashed #c5cfdb;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+}
+
+/* ---- tables: roomier rows, small-caps headers ---- */
+
+.data-table th {
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  padding: 12px 16px;
+}
+
+/* user name with a role-colored avatar (admin users page) */
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-cell .avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.you-tag {
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-muted);
+  background: #e6eaef;
+  border-radius: 2em;
+  vertical-align: 1px;
+}
+
+/* a role written as a pill in that role's color */
+.role-pill {
+  display: inline-block;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--role-dark);
+  background: var(--role-light);
+  border: 1px solid var(--role-border);
+  border-radius: 2em;
+}
+
+/* "Active" gets a small dot, like an online indicator */
+.status-active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #aff5b4;
+}
+
+/* number pill, like GitHub's counters (categories page) */
+.counter {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  color: var(--text);
+  background: #e6eaef;
+  border-radius: 2em;
+}
+
+/* ---- "add a user" / "add a category" forms sit in a tinted panel ---- */
+
+.page-main .card > .section-heading + .inline-form,
+.page-main .card > .section-heading + .rename-form {
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* ---- submit request form: location + category side by side, button on the right ---- */
+
+.card .request-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.request-form > * {
+  grid-column: 1 / -1;
+}
+
+.request-form > .field:nth-child(3),
+.request-form > .field:nth-child(4) {
+  grid-column: auto;
+}
+
+.request-form > .btn-primary {
+  justify-self: end;
+  min-width: 160px;
+  min-height: 36px;
+}
+
+/* ---- request detail: the facts as a bordered key / value table ---- */
+
+.detail-list {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.detail-list dt,
+.detail-list dd {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-list dt {
+  font-weight: 500;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+}
+
+.detail-list dt:nth-last-of-type(1),
+.detail-list dd:nth-last-of-type(1) {
+  border-bottom: none;
+}
+
+/* ---- request rows: links read as actions ---- */
+
+.request-item .request-link::after {
+  content: " →";
+}
+
+@media (max-width: 600px) {
+  .card .request-form {
+    grid-template-columns: 1fr;
+  }
+
+  .request-form > .btn-primary {
+    justify-self: stretch;
+  }
 }

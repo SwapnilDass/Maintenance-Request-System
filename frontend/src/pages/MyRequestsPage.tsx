@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiClient } from "../api/client";
-import { formatDate, statusClass, type MaintenanceRequest } from "../lib/requests";
+import { formatDate, statusClass, statusKey, type MaintenanceRequest } from "../lib/requests";
 
 // refreshKey: App bumps this after a new request is submitted so the list reloads
 export function MyRequestsPage({ refreshKey = 0 }: { refreshKey?: number }) {
@@ -57,7 +57,7 @@ export function MyRequestsPage({ refreshKey = 0 }: { refreshKey?: number }) {
       {requests.length > 0 && (
         <ul className="request-list">
           {requests.map((r) => (
-            <li key={r.id} className="request-item">
+            <li key={r.id} className={`request-item row-${statusKey(r.status)}`}>
               <div className="request-top">
                 <span className="request-title">{r.title}</span>
                 <span className={statusClass(r.status)}>{r.status}</span>

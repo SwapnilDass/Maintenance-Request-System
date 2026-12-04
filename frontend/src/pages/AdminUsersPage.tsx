@@ -4,7 +4,7 @@ import { type FormEvent, useEffect, useState } from "react";
 import { apiClient } from "../api/client";
 import { Select } from "../components/Select";
 import { useAuth } from "../context/AuthContext";
-import { errorMessage, formatDate } from "../lib/requests";
+import { initials, errorMessage, formatDate } from "../lib/requests";
 
 interface AdminUser {
   id: string;
@@ -120,17 +120,25 @@ export function AdminUsersPage() {
               return (
                 <tr key={u.id} className={u.active ? "" : "row-inactive"}>
                   <td>
-                    <span className="cell-main">
-                      {u.name}
-                      {isMe && " (you)"}
-                    </span>
-                    <span className="cell-sub">
-                      {u.email} · added {formatDate(u.createdAt)}
-                    </span>
+                    {/* avatar in the user's role color, same as the top bar */}
+                    <div className="user-cell">
+                      <span className={`avatar role-${u.role.toLowerCase()}`} aria-hidden="true">
+                        {initials(u.name)}
+                      </span>
+                      <div>
+                        <span className="cell-main">
+                          {u.name}
+                          {isMe && <span className="you-tag">you</span>}
+                        </span>
+                        <span className="cell-sub">
+                          {u.email} · added {formatDate(u.createdAt)}
+                        </span>
+                      </div>
+                    </div>
                   </td>
                   <td className="role-cell">
                     {isMe ? (
-                      u.role
+                      <span className={`role-pill role-${u.role.toLowerCase()}`}>{u.role}</span>
                     ) : (
                       <Select
                         ariaLabel={`Role for ${u.name}`}
@@ -141,7 +149,7 @@ export function AdminUsersPage() {
                     )}
                   </td>
                   <td>
-                    <span className={u.active ? "status-badge status-done" : "status-badge"}>
+                    <span className={u.active ? "status-badge status-active" : "status-badge"}>
                       {u.active ? "Active" : "Deactivated"}
                     </span>
                   </td>
@@ -149,7 +157,7 @@ export function AdminUsersPage() {
                     {!isMe && (
                       <button
                         type="button"
-                        className="btn-secondary"
+                        className={u.active ? "btn-secondary btn-danger" : "btn-secondary"}
                         onClick={() => toggleActive(u)}
                         disabled={savingId === u.id}
                       >

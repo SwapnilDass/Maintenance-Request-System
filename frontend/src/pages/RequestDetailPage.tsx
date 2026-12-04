@@ -52,7 +52,7 @@ export function RequestDetailPage() {
   }, [id]);
 
   const backLink = (
-    <Link className="request-link" to={homeFor(user?.role ?? "")}>
+    <Link className="back-link" to={homeFor(user?.role ?? "")}>
       ← Back
     </Link>
   );
@@ -124,7 +124,7 @@ export function RequestDetailPage() {
       <p className="request-meta">
         {request.category.name} · {request.location}
       </p>
-      <p className="request-description">{request.description}</p>
+      <p className="request-description detail-description">{request.description}</p>
       <dl className="detail-list">
         <dt>Submitted by</dt>
         <dd>{request.user?.name}</dd>
@@ -157,7 +157,7 @@ export function RequestDetailPage() {
       {request.notes && request.notes.length > 0 ? (
         <ul className="note-list">
           {request.notes.map((n) => (
-            <li key={n.id} className="note-item">
+            <li key={n.id} className={n.author.id === user?.id ? "note-item note-own" : "note-item"}>
               <p className="note-body">{n.body}</p>
               <p className="request-date">
                 {n.author.name} ({n.author.role}) · {formatDate(n.createdAt)}

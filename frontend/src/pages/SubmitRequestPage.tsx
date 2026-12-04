@@ -69,7 +69,7 @@ export function SubmitRequestPage({ onSubmitted }: { onSubmitted?: () => void })
   return (
     <div className="card">
       <h2>Submit a maintenance request</h2>
-      <form onSubmit={handleSubmit}>
+      <form className="request-form" onSubmit={handleSubmit}>
         <label className="field">
           Title
           <input

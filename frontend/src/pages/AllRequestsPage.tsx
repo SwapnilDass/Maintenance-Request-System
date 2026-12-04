@@ -13,6 +13,7 @@ import {
   scoreSummary,
   priorityClass,
   statusClass,
+  statusKey,
   type MaintenanceRequest,
   type Person,
 } from "../lib/requests";
@@ -129,7 +130,7 @@ export function AllRequestsPage() {
             const value = picked[r.id] ?? r.assignedTechnicianId ?? "";
             const unchanged = value === (r.assignedTechnicianId ?? "");
             return (
-              <li key={r.id} className="request-item">
+              <li key={r.id} className={`request-item row-${statusKey(r.status)}`}>
                 <div className="request-top">
                   <span className="request-title">{r.title}</span>
                   <span className="badge-row">
